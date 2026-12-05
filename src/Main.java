@@ -8,9 +8,7 @@ public class Main {
         boolean running = true;
 
         while(running){
-            IO.println("1. Skapa kontakt");
-            IO.println("2. Visa alla kontakter");
-            IO.println("3. Avsluta");
+            showMenu();
 
             int choice = scanner.nextInt();
 
@@ -20,9 +18,17 @@ public class Main {
                 case 3 -> running = false;
                 default ->IO.println("Gör ett menyval");
             }
-
-
         }
+
+        IO.println("\nKontaktboken stängd.");
+    }
+
+    void showMenu() {
+        IO.println("\n--KONTAKTBOK--");
+        IO.println("1. Skapa kontakt");
+        IO.println("2. Visa alla kontakter");
+        IO.println("3. Avsluta");
+        IO.print("Menyval: ");
     }
 
 }
