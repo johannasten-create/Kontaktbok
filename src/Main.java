@@ -4,17 +4,7 @@ import java.util.Scanner;
 
 public class Main {
     Scanner scanner = new Scanner(System.in);
-    ArrayList<String> contacts = new ArrayList<>();
-
-    void beep() {
-
-        contacts.add("Johanna");
-        contacts.add("Laura");
-
-        for (int i = 0; i < contacts.size(); i++) {
-            IO.println(contacts.get(i));
-        }
-    }
+    ArrayList<Contact> contacts = new ArrayList<>();
 
     void main () {
 
@@ -23,11 +13,11 @@ public class Main {
           while(running){
               showMenu();
 
-              int choice = scanner.nextInt();
+              int choice = readInt("");
 
               switch(choice) {
                   case 1 -> addContact();
-                  case 2 -> showContacts(contacts);
+                  case 2 -> showContacts();
                   case 3 -> findContact();
                   case 4 -> editContact();
                   case 5 -> removeContact();
@@ -39,9 +29,6 @@ public class Main {
           IO.println("\nKontaktboken stängd.");
     }
 
-
-
-
     void showMenu() {
           IO.println("\n--KONTAKTBOK--");
           IO.println("1. Skapa kontakt");
@@ -52,6 +39,18 @@ public class Main {
           IO.println("6. Avsluta");
           IO.print("Menyval: ");
       }
+
+    String readText(String question) {
+        IO.print(question);
+        return scanner.nextLine();
+    }
+
+    int readInt(String question) {
+        IO.print(question);
+        int number = scanner.nextInt();
+        scanner.nextLine();
+        return number;
+    }
 
 
 
@@ -65,60 +64,67 @@ public class Main {
 
 
 
+
     void printContact(Contact contact) {
         IO.println("Ny kontakt: " + contact.getName() + ", mejladress: " + contact.getEmail() + ", telefonnummer: " + contact.getPhone());
     }
 
 
 
-    String readText(String question) {
-        IO.print(question);
-        return scanner.nextLine();
-    }
 
 
-
-    int readInt(String question) {
-        IO.print(question);
-        int number = scanner.nextInt();
-        scanner.nextLine();
-        return number;
-    }
 
     void addContact() {
-        IO.print("\033[H\033[2J");
-
-//        while (true) {
-//            IO.print("Ny kontakt. Skriv klar för att avsluta. ");
-//            String blurb = scanner.nextLine();
-//            if (blurb.equals("Klar")) {
-//                break;
-//            }
-//            contacts.add(blurb);
-//        }
-//        IO.println("Du la till " + contacts.size() + " kontakter: " + contacts);
+        while (true) {
+            IO.print("Ny kontakt: (skriv klar för att avsluta) ");
+            String newContact = scanner.nextLine();
+            if (newContact.equalsIgnoreCase("Klar")) {
+                break;
+            }
+            contacts.add(readContact());
+        }
+        IO.println("Nya kontakter: " + contacts.size());
     }
 
 
 
 
-    void showContacts(ArrayList<String> contacts) {
-        IO.print("\033[H\033[2J");
-
+    void showContacts() {
         if (contacts.isEmpty()) {
             IO.println("Listan är tom.");
             return;
         }
         for (int i = 0; i < contacts.size(); i++) {
-            IO.println((i + 1) + ". " + contacts.get(i));
+            Contact contact = contacts.get(i);
+            IO.println(( i + 1) + ". " + contact.getName() + ", " + contact.getEmail() + ", " + contact.getPhone());
         }
+    }
 
+    Contact findContactByName(String name) {
+        for (Contact contact : contacts) {
+            if (contact.getName().equalsIgnoreCase(name)) {
+                return contact;
+            }
+        }
+        return null;
     }
 
 
 
-    void findContact() {
-        IO.print("\033[H\033[2J");
+    int findContact() {
+        if (contacts.isEmpty()) {
+            IO.println("Listan är tom.");
+            return -1;
+        }
+        IO.print("Vilket nummer? ");
+        int number = readInt("");
+        int index = number - 1;
+        if (index < 0 || index >= contacts.size()) {
+            IO.println("Det finns ingen post med nummer: " + number + "\n");
+            return - 1;
+        }
+        return index;
+
 
 
     }
@@ -126,55 +132,37 @@ public class Main {
 
 
     void editContact() {
-        IO.print("\033[H\033[2J");
+        int index = findContact();
+//        if (index != 1) {
+//            IO.print("Ny text: ");
+//            String newText = scanner.nextLine();
+//            contacts.set(index, newText);
+//        }
 
-        boolean running = true;
+        contacts.get(index).setName(readText(""));
+        IO.println(contacts.get(index));
 
-        while(running){
-            showContactMenu();
-
-            int choice = scanner.nextInt();
-
-            switch(choice) {
-                case 1 -> editName();
-                case 2 -> editEmail();
-                case 3 -> editPhone();
-                case 4 -> running = false;
-                default ->IO.println("Gör ett menyval");
-            }
-        }
-
-        IO.println("\nTillbaka till huvudmenyn. ");
+        showContacts();
     }
 
 
 
 
     void editName() {
-        IO.print("\033[H\033[2J");
         Contact contact = readContact();
         contact.setName(readText("Ändra namn: "));
         printContact(contact);
     }
 
-    void renameName(Contact contact, String newName) {
-        IO.print("\033[H\033[2J");
 
+    void renameName(Contact contact, String newName) {
         contact.setName(newName);
     }
 
-
     void editEmail() {
-        IO.print("\033[H\033[2J");
-
-
     }
 
-
-
     void editPhone() {
-        IO.print("\033[H\033[2J");
-
 
     }
 
@@ -196,8 +184,13 @@ public class Main {
 
 
     void removeContact() {
-        IO.print("\033[H\033[2J");
+        int index = findContact();
+        if (index != - 1) {
+            Contact removed = contacts.remove(index);
+            IO.println("Raderad kontakt: " + removed);
+        }
 
+        showContacts();
 
     }
 
