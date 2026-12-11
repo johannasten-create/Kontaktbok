@@ -2,7 +2,7 @@ package models;
 
 public class Contact {
 
-    public Contact(String name, String email, int phone) {
+    public Contact(String name, String email, String phone) {
         this.name = name;
         this.email = email;
         this.phone = phone;
@@ -10,7 +10,7 @@ public class Contact {
 
         private String name;
         private String email;
-        private int phone;
+        private String phone;
 
         public String getName() {
             return name;
@@ -20,7 +20,7 @@ public class Contact {
             return email;
         }
 
-        public int getPhone() {
+        public String getPhone() {
             return phone;
         }
 
@@ -36,7 +36,7 @@ public class Contact {
         }
 
         //lägg till kontroll
-        public void setPhone(int phone) {
+        public void setPhone(String phone) {
             this.phone = phone;
         }
 
