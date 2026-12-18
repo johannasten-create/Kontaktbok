@@ -1,13 +1,25 @@
 import models.Contact;
+
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectOutputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Scanner;
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 
 public class Main {
     Scanner scanner = new Scanner(System.in);
     ArrayList<Contact> contacts = new ArrayList<>();
 
+    Path file = Path.of("contacts.json");
+    Gson gson = new GsonBuilder().setPrettyPrinting().create();
+
     void main () {
 
+        loadContacts();
         boolean running = true;
 
           while(running){
@@ -75,15 +87,23 @@ public class Main {
 
 
     void addContact() {
-        while (true) {
-            IO.print("Ny kontakt: (skriv klar för att avsluta) ");
-            String newContact = scanner.nextLine();
-            if (newContact.equalsIgnoreCase("Klar")) {
-                break;
-            }
-            contacts.add(readContact());
-        }
-        IO.println("Nya kontakter: " + contacts.size());
+//        while (true) {
+//            IO.print("Ny kontakt: (skriv klar för att avsluta) ");
+//            String newContact = scanner.nextLine();
+//            if (newContact.equalsIgnoreCase("Klar")) {
+//                break;
+//            }
+//            contacts.add(readContact());
+//        }
+//        IO.println("Nya kontakter: " + contacts.size());
+
+        IO.print("Namn: ");
+        String name = scanner.nextLine();
+        IO.print("E-post: ");
+        String email = scanner.nextLine();
+        String phone = readNumber("Telefonnummer: ");
+        contacts.add(new Contact(name, email, phone));
+        saveContacts();
     }
 
 
@@ -192,6 +212,50 @@ public class Main {
 
         showContacts();
 
+    }
+
+
+
+
+    String readNumber(String text) {
+        IO.print(text);
+        String number = scanner.nextLine();
+        scanner.nextLine();
+        return number;
+    }
+
+
+
+
+
+    void loadContacts() {
+        if(!Files.exists(file)) {
+            return;
+        }
+
+        try {
+            String text = Files.readString(file);
+            Contact[] array = gson.fromJson(text, Contact[].class);
+            for (Contact contact : array) {
+                contacts.add(contact);
+            }
+
+        } catch(IOException e) {
+
+        }
+    }
+
+
+
+
+
+    void saveContacts() {
+        try {
+            Files.writeString(file, gson.toJson(contacts));
+            IO.println("Sparade: " + contacts.size() + " användare.");
+        } catch (IOException e) {
+            IO.println("Kunde inte spara.");
+        }
     }
 
 }

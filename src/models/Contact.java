@@ -1,6 +1,6 @@
 package models;
 
-public class Contact {
+public class Contact  {
 
     public Contact(String name, String email, String phone) {
         this.name = name;
