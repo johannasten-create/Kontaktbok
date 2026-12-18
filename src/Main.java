@@ -52,10 +52,11 @@ public class Main {
           IO.print("Menyval: ");
       }
 
-    String readText(String question) {
-        IO.print(question);
-        return scanner.nextLine();
-    }
+      // duplicerat?
+//    String readText(String question) {
+//        IO.print(question);
+//        return scanner.nextLine();
+//    }
 
     int readInt(String question) {
         IO.print(question);
@@ -97,13 +98,60 @@ public class Main {
 //        }
 //        IO.println("Nya kontakter: " + contacts.size());
 
-        IO.print("Namn: ");
-        String name = scanner.nextLine();
-        IO.print("E-post: ");
-        String email = scanner.nextLine();
-        String phone = readNumber("Telefonnummer: ");
+        String name = readName();
+        String email = readEmail();
+        String phone = readPhone();
         contacts.add(new Contact(name, email, phone));
         saveContacts();
+    }
+
+    String readText(String question) {
+        IO.print(question);
+        return scanner.nextLine().trim();
+    }
+
+    String readName() {
+        while (true) {
+            String name = readText("Namn: ");
+            if (name.isEmpty()) {
+                IO.println("Namnet får inte vara tomt.");
+            } else {
+                return name;
+            }
+        }
+    }
+
+    String readEmail() {
+        while (true) {
+            String email = readText("Email: ");
+            if (!email.contains("@")) {
+                IO.println("Epostadressen måste innehålla @");
+            } else if (findContactByEmail(email) !=null) {
+                IO.println("Kontakt med epostadressen finns redan.");
+            } else {
+                return email;
+            }
+        }
+    }
+
+    String readPhone() {
+        while (true) {
+            String phone = readText("Telefonnummer: ");
+            if (!phone.matches("[0-9]+")) {
+                IO.println("Telefonnummret får endast innehålla siffror.");
+            } else {
+                return phone;
+            }
+        }
+    }
+
+    Contact findContactByEmail(String email) {
+        for (Contact contact : contacts) {
+            if (contact.getEmail().equalsIgnoreCase(email)) {
+                return contact;
+            }
+        }
+        return null;
     }
 
 
