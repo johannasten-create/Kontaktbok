@@ -296,8 +296,19 @@ public class Main {
             if (array == null) {
                 return;
             }
+
+            int skipped = 0;
+
             for (Contact contact : array) {
-                contacts.add(contact);
+                if (contact.validate() == null) {
+                    contacts.add(contact);
+                } else {
+                    skipped++;
+                }
+            }
+            IO.println("Läste in " + contacts.size() + " användare.");
+            if (skipped > 0) {
+                IO.println("Hoppade över " + skipped + " användare med ogiltiga värden.");
             }
         } catch(IOException e) {
             IO.println("Kunde inte läsa: " + e.getMessage());

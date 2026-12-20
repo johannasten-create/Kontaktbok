@@ -43,13 +43,27 @@ public class Contact  {
     }
 
     public static String validatePhone (String phone) {
-        if (phone == null || !phone.matches("[0-9]")) {
-            return "Telefonnumret får endast innehålla siffror.";
+        if (phone == null || !phone.matches("[0-9]{7,15}")) {
+            return "Telefonnumret får endast innehålla 7-15 siffror.";
         }
         return null;
     }
 
-
+    public String validate() {
+        String error = validateName(name);
+        if (error != null) {
+            return error;
+        }
+        error = validateEmail(email);
+        if (error != null) {
+            return error;
+        }
+        error = validatePhone(phone);
+        if (error != null) {
+            return error;
+        }
+        return null;
+    }
 
     public String getName() {
         return name;
