@@ -1,3 +1,4 @@
+import com.google.gson.JsonSyntaxException;
 import models.Contact;
 
 import java.io.FileOutputStream;
@@ -59,10 +60,18 @@ public class Main {
 //    }
 
     int readInt(String question) {
-        IO.print(question);
-        int number = scanner.nextInt();
-        scanner.nextLine();
-        return number;
+        while (true) {
+            String input = readText(question);
+            try {
+                return Integer.parseInt(input);
+            } catch (NumberFormatException e) {
+                IO.println("Endast heltal tillåtna.");
+            }
+        }
+//        IO.print(question);
+//        int number = scanner.nextInt();
+//        scanner.nextLine();
+//        return number;
     }
 
 
@@ -280,16 +289,19 @@ public class Main {
         if(!Files.exists(file)) {
             return;
         }
-
         try {
             String text = Files.readString(file);
             Contact[] array = gson.fromJson(text, Contact[].class);
+            if (array == null) {
+                return;
+            }
             for (Contact contact : array) {
                 contacts.add(contact);
             }
-
         } catch(IOException e) {
-
+            IO.println("Kunde inte läsa: " + e.getMessage());
+        } catch (JsonSyntaxException e) {
+            IO.println("Trasig fil");
         }
     }
 
