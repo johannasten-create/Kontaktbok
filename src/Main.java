@@ -122,19 +122,20 @@ public class Main {
     String readName() {
         while (true) {
             String name = readText("Namn: ");
-            if (name.isEmpty()) {
-                IO.println("Namnet får inte vara tomt.");
-            } else {
+            String error = Contact.validateName(name);
+            if (error == null) {
                 return name;
             }
+            IO.println(error);
         }
     }
 
     String readEmail() {
         while (true) {
             String email = readText("Email: ");
-            if (!email.contains("@")) {
-                IO.println("Epostadressen måste innehålla @");
+            String error = Contact.validateEmail(email);
+            if (error != null)  {
+                IO.println(error);
             } else if (findContactByEmail(email) !=null) {
                 IO.println("Kontakt med epostadressen finns redan.");
             } else {
@@ -146,11 +147,11 @@ public class Main {
     String readPhone() {
         while (true) {
             String phone = readText("Telefonnummer: ");
-            if (!phone.matches("[0-9]+")) {
-                IO.println("Telefonnummret får endast innehålla siffror.");
-            } else {
+            String error = Contact.validatePhone(phone);
+            if (error == null) {
                 return phone;
             }
+            IO.println(error);
         }
     }
 
