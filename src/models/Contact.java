@@ -6,6 +6,7 @@ public class Contact {
     private String phone;
 
 
+    //konstruktor med validering för namn, mejl, nummer
     public Contact(String name, String email, String phone) {
         String error = validateName(name);
         if (error != null) {
@@ -65,6 +66,7 @@ public class Contact {
         return null;
     }
 
+    //getters ger Main läsåtkomst till de privata fälten
     public String getName() {
         return name;
     }
@@ -77,6 +79,8 @@ public class Contact {
         return phone;
     }
 
+
+    //setters som tillåter ändringen av variablerna på deras villkor
     public void setName(String name) {
         if (!name.isBlank()) {
             this.name = name;
@@ -91,6 +95,7 @@ public class Contact {
         this.phone = phone;
     }
 
+    //ersätter en metod från en överklass, extra säkerhet från fel
     @Override
     public String toString() {
         return name + ", " + email + ", " + phone;

@@ -18,7 +18,8 @@ public class Main {
 
     private boolean running = true;
 
-
+    //behåller main kort och anropar metod som läser in sparade kontakter
+    //anropar menyn för input från användaren
     void main() {
 
         loadContacts();
@@ -34,7 +35,19 @@ public class Main {
         IO.println("\nKontaktboken stängd.");
     }
 
+    void showMenu() {
+        IO.println("\n--KONTAKTBOK--");
+        IO.println("1. Skapa kontakt");
+        IO.println("2. Visa alla kontakter");
+        IO.println("3. Visa enskild kontakt");
+        IO.println("4. Redigera kontakt");
+        IO.println("5. Ta bort kontakt");
+        IO.println("6. Avsluta");
+        IO.print("Menyval: ");
+    }
 
+    //anropar metoden kopplade till menyvalen
+    //default visas om 1-6 inte väljs
     private void handleOption(int choice) {
         switch (choice) {
             case 1 -> addContact();
@@ -47,18 +60,7 @@ public class Main {
         }
     }
 
-
-    void showMenu() {
-        IO.println("\n--KONTAKTBOK--");
-        IO.println("1. Skapa kontakt");
-        IO.println("2. Visa alla kontakter");
-        IO.println("3. Visa enskild kontakt");
-        IO.println("4. Redigera kontakt");
-        IO.println("5. Ta bort kontakt");
-        IO.println("6. Avsluta");
-        IO.print("Menyval: ");
-    }
-
+    //garanterar att endast heltal används där de ska, inte bokstäver eller decimaltal tex
     int readInt(String question) {
         while (true) {
             String input = readText(question);
@@ -70,7 +72,14 @@ public class Main {
         }
     }
 
+    //skriver ut frågan, läser raden, tar bort mellanslag
+    //förenklar textinläsning, anropas i andra metoder
+    String readText(String question) {
+        IO.print(question);
+        return scanner.nextLine().trim();
+    }
 
+    //lägger till namn, mejl, telefonnummer och sparar kontakten
     void addContact() {
         String name = readName();
         String email = readEmail();
@@ -79,11 +88,7 @@ public class Main {
         saveContacts();
     }
 
-    String readText(String question) {
-        IO.print(question);
-        return scanner.nextLine().trim();
-    }
-
+    //läser in namn och returnerar till name ifall validerat
     String readName() {
         while (true) {
             String name = readText("Namn: ");
@@ -95,6 +100,7 @@ public class Main {
         }
     }
 
+    //läser in mejl och returnerar till email ifall validerat
     String readEmail() {
         while (true) {
             String email = readText("Email: ");
@@ -109,6 +115,17 @@ public class Main {
         }
     }
 
+    //anropas ovan i readEmail, så att användaren inte kan spara samma mejladress mer än en gång
+    Contact findContactByEmail(String email) {
+        for (Contact contact : contacts) {
+            if (contact.getEmail().equalsIgnoreCase(email)) {
+                return contact;
+            }
+        }
+        return null;
+    }
+
+    //läser in nummer och returnerar till phone ifall validerat
     String readPhone() {
         while (true) {
             String phone = readText("Telefonnummer: ");
@@ -120,16 +137,10 @@ public class Main {
         }
     }
 
-    Contact findContactByEmail(String email) {
-        for (Contact contact : contacts) {
-            if (contact.getEmail().equalsIgnoreCase(email)) {
-                return contact;
-            }
-        }
-        return null;
-    }
 
-
+    //visar alla kontakter i listan
+    //returnerar felmeddelande om tom
+    //for-loop skriver ut kontakter i listan i nummerordning
     void showContacts() {
         if (contacts.isEmpty()) {
             IO.println("Listan är tom.");
@@ -149,6 +160,10 @@ public class Main {
         }
     }
 
+    //anropas i ovan metod, samt editContact och removeContact
+    //returnerar felmeddelande ifall listan är tom
+    //returnerar felmeddelande ifall fel index angetts (finns inte i listan)
+    //returnerar index till showContact så kontakt på valt index kan visas
     int findContact() {
         if (contacts.isEmpty()) {
             IO.println("Listan är tom.");
@@ -164,7 +179,9 @@ public class Main {
         return index;
     }
 
-
+    //redigerar enskild kontakt, switch med meny för namn/e-post/nummer
+    //returnerar felmeddelande ifall fel index angetts
+    //sparar redigeringen och skriver ut uppdateringen
     void editContact() {
         int index = findContact();
         if (index == -1) {
@@ -194,7 +211,8 @@ public class Main {
         IO.println("Uppdaterad kontakt: " + contact);
     }
 
-
+    //tar bort vald kontakt baserad på index i listan
+    //sparar raderingen och skriver ut bekräftelse av raderad kontakt
     void removeContact() {
         int index = findContact();
         if (index != -1) {
@@ -202,10 +220,9 @@ public class Main {
             saveContacts();
             IO.println("Raderad kontakt: " + removed);
         }
-
     }
 
-
+    //laddar sparade kontakter från tidigare användning
     void loadContacts() {
         if (!Files.exists(file)) {
             return;
@@ -229,6 +246,7 @@ public class Main {
         }
     }
 
+    //lägger in giltiga kontakter och räknar dem som hoppas över
     private int addValidContacts(Contact[] array) {
         int skipped = 0;
 
@@ -242,7 +260,7 @@ public class Main {
         return skipped;
     }
 
-
+    //sparar kontakter till nästa gång programmet körs
     void saveContacts() {
         try {
             Files.writeString(file, gson.toJson(contacts));
