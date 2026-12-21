@@ -1,6 +1,6 @@
 package models;
 
-public class Contact  {
+public class Contact {
     private String name;
     private String email;
     private String phone;
@@ -28,23 +28,23 @@ public class Contact  {
     }
 
 
-    public static String validateName (String name) {
+    public static String validateName(String name) {
         if (name == null || name.trim().isEmpty()) {
             return "Namnet får inte vara tomt.";
         }
         return null;
     }
 
-    public static String validateEmail (String email) {
+    public static String validateEmail(String email) {
         if (email == null || !email.contains("@")) {
-            return "Epostadressen måste innehålla ett @";
+            return "E-postadressen måste innehålla ett @";
         }
         return null;
     }
 
-    public static String validatePhone (String phone) {
+    public static String validatePhone(String phone) {
         if (phone == null || !phone.matches("[0-9]{7,15}")) {
-            return "Telefonnumret får endast innehålla 7-15 siffror.";
+            return "Telefonnumret måste innehålla 7-15 siffror.";
         }
         return null;
     }
@@ -83,12 +83,10 @@ public class Contact  {
         }
     }
 
-    //lägg till kontroll
     public void setEmail(String email) {
         this.email = email;
     }
 
-    //lägg till kontroll
     public void setPhone(String phone) {
         this.phone = phone;
     }
@@ -97,7 +95,6 @@ public class Contact  {
     public String toString() {
         return name + ", " + email + ", " + phone;
     }
-
 
 
 }
